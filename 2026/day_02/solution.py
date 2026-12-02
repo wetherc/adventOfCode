@@ -3,7 +3,7 @@ import math
 from collections import Counter
 
 
-def load_input(test: bool=False) -> List[str]:
+def load_input(test: bool=False) -> list[str]:
     filename = "input" if not test else "sample"
     with open(
         os.path.dirname(os.path.abspath(__file__)) + f"/{filename}.txt",
@@ -15,20 +15,8 @@ def load_input(test: bool=False) -> List[str]:
 
 def get_distance(seq: list[str], start: str, end: str) -> int:
     start_idx = seq.index(start)
-    try:
-        end_idx = seq.index(end)
-    except ValueError as e:
-        print(seq)
-        print(start)
-        print(end)
+    end_idx = seq.index(end)
 
-    # len(seq) == 6
-    # [0, 3] -> distance 3
-    #   6 - (0 - 3) = 9 | 9 % 6 == 3
-    # [3, 1] -> distance 4
-    #   6 - (3 - 1) = 4 | 4 % 6 == 4
-    # [2, 2] -> distance 6
-    #   (2 - 2) - 6 = -6 | -6 % 6 == 0
     seq_len = len(seq)
     distance = (seq_len - (start_idx - end_idx)) % seq_len
     return distance if distance != 0 else seq_len
@@ -56,7 +44,7 @@ if __name__ == "__main__":
 
     pos = sequence[0]
     travel_distance = 0
-    available_inputs: dict[str, int] = dict(Counter(input))
+    available_inputs = dict(Counter(input))
     for step in range(len(input)):
         next_instruction, next_distance = get_furthest_instruction(sequence, pos, available_inputs.keys())
         pos = next_instruction
